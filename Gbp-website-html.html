@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Business Profile Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', sans-serif; 
+      line-height: 1.6;
+      color: #1f2937;
+      background: #ffffff;
+    }
+    
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    
+    header { 
+      background: #111827;
+      color: #ffffff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    header h1 { 
+      font-size: 42px; 
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    header p { 
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: background 0.3s;
+      margin: 5px;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #111827;
+    }
+    .btn-secondary:hover { background: #f3f4f6; }
+    
+    section {
+      padding: 60px 20px;
+    }
+    
+    section h2 {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #111827;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .service-card {
+      padding: 30px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #ffffff;
+      transition: box-shadow 0.3s;
+    }
+    .service-card:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+    .service-card p {
+      color: #6b7280;
+      font-size: 15px;
+    }
+    
+    .pricing-section { background: #f9fafb; }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .price-card {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .price-card:hover {
+      transform: translateY(-5px);
+      border-color: #2563eb;
+    }
+    
+    .price-card.featured {
+      border-color: #2563eb;
+      position: relative;
+    }
+    .featured .badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2563eb;
+      color: #ffffff;
+      padding: 5px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    .price-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+    .price {
+      font-size: 48px;
+      font-weight: 700;
+      color: #2563eb;
+      margin: 20px 0;
+    }
+    .price-card ul {
+      list-style: none;
+      text-align: left;
+      margin: 30px 0;
+    }
+    .price-card li {
+      padding: 10px 0;
+      color: #4b5563;
+      font-size: 15px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .price-card li:before {
+      content: "✓";
+      color: #10b981;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+    
+    .why-choose {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .feature {
+      text-align: center;
+      padding: 20px;
+    }
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+    .feature h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+    .feature p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+    
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .payment-method {
+      border: 2px solid #e5e7eb;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      background: #ffffff;
+    }
+    .payment-method .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .payment-method strong {
+      display: block;
+      font-size: 16px;
+      color: #111827;
+    }
+    
+    .contact-section {
+      background: #111827;
+      color: #ffffff;
+      text-align: center;
+    }
+    .contact-section h2 { color: #ffffff; }
+    .contact-info {
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      border-radius: 12px;
+    }
+    .contact-item {
+      margin: 25px 0;
+    }
+    .contact-item strong {
+      font-size: 16px;
+      display: block;
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+    .contact-item a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .contact-item a:hover {
+      color: #93c5fd;
+    }
+    
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 { font-size: 32px; }
+      section h2 { font-size: 26px; }
+      .price { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Google Business Profile Expert</h1>
+      <p>Professional GBP Setup, Recovery & Optimization Services</p>
+      <a href="#pricing" class="btn">View Packages</a>
+      <a href="#contact" class="btn btn-secondary">Free Consultation</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2>What I Can Do For You</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>✓ Profile Setup & Verification</h3>
+          <p>Complete GBP setup from scratch with video, postcard, or phone verification support</p>
+        </div>
+        <div class="service-card">
+          <h3>✓ Suspended Profile Recovery</h3>
+          <p>Professional reinstatement service for suspended or disabled profiles</p>
+        </div>
+        <div class="service-card">
+          <h3>✓ NAP & Address Fixes</h3>
+          <p>Correct business information and resolve address-related issues</p>
+        </div>
+        <div class="service-card">
+          <h3>✓ Full Optimization</h3>
+          <p>SEO-friendly descriptions, services, products, and business categories</p>
+        </div>
+        <div class="service-card">
+          <h3>✓ Photo & Content Upload</h3>
+          <p>Professional image optimization and content management</p>
+        </div>
+        <div class="service-card">
+          <h3>✓ Ranking Improvement</h3>
+          <p>Google Maps ranking strategies and competitor analysis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <h2>Service Packages</h2>
+      <div class="pricing-grid">
+        
+        <div class="price-card">
+          <h3>Basic</h3>
+          <div class="price">$50</div>
+          <p style="color: #6b7280; margin-bottom: 20px;">Profile Audit & Basic Fixes</p>
+          <ul>
+            <li>Full profile health check</li>
+            <li>Suspension risk assessment</li>
+            <li>Category & keyword analysis</li>
+            <li>Fix small issues</li>
+            <li>Recommendations report</li>
+          </ul>
+          <a href="#contact" class="btn" style="width: 100%; text-align: center;">Get Started</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="badge">Most Popular</span>
+          <h3>Standard</h3>
+          <div class="price">$150</div>
+          <p style="color: #6b7280; margin-bottom: 20px;">Complete Setup & Optimization</p>
+          <ul>
+            <li>Complete GBP setup</li>
+            <li>Correct categories selection</li>
+            <li>Services & products catalog</li>
+            <li>SEO-optimized description</li>
+            <li>Photo uploads (up to 15)</li>
+            <li>Verification support</li>
+            <li>Ranking improvement tips</li>
+            <li>7-day support</li>
+          </ul>
+          <a href="#contact" class="btn" style="width: 100%; text-align: center;">Get Started</a>
+        </div>
+
+        <div class="price-card">
+          <h3>Premium</h3>
+          <div class="price">$350+</div>
+          <p style="color: #6b7280; margin-bottom: 20px;">Suspension Recovery Service</p>
+          <ul>
+            <li>Fix all policy violations</li>
+            <li>Professional reinstatement</li>
+            <li>Evidence preparation</li>
+            <li>Multiple appeals (if needed)</li>
+            <li>Video verification guidance</li>
+            <li>Full optimization</li>
+            <li>14-day dedicated support</li>
+            <li>Money-back guarantee*</li>
+          </ul>
+          <a href="#contact" class="btn" style="width: 100%; text-align: center;">Free Case Review</a>
+        </div>
+        
+      </div>
+      <p style="text-align: center; margin-top: 30px; color: #6b7280; font-size: 14px;">
+        *Full refund if profile cannot be recovered after exhausting all appeals
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Why Choose Me</h2>
+      <div class="why-choose">
+        <div class="feature">
+          <div class="feature-icon">🇺🇸</div>
+          <h3>USA-Based Expert</h3>
+          <p>Deep knowledge of US business regulations and Google policies</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Response</h3>
+          <p>Quick turnaround and replies within hours, not days</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✅</div>
+          <h3>100% Manual Work</h3>
+          <p>No bots or automation. Professional hands-on service</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📈</div>
+          <h3>High Success Rate</h3>
+          <p>Proven track record in recovery and optimization</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💬</div>
+          <h3>Clear Communication</h3>
+          <p>Regular updates throughout the entire process</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎁</div>
+          <h3>Free Consultation</h3>
+          <p>Expert advice before you commit to any package</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #f9fafb;">
+    <div class="container">
+      <h2>Payment Methods Accepted</h2>
+      <div class="payment-grid">
+        <div class="payment-method">
+          <div class="icon">💳</div>
+          <strong>Credit/Debit</strong>
+        </div>
+        <div class="payment-method">
+          <div class="icon">🟦</div>
+          <strong>PayPal</strong>
+        </div>
+        <div class="payment-method">
+          <div class="icon">💵</div>
+          <strong>Venmo</strong>
+        </div>
+        <div class="payment-method">
+          <div class="icon">💰</div>
+          <strong>Zelle</strong>
+        </div>
+        <div class="payment-method">
+          <div class="icon">💸</div>
+          <strong>Cash App</strong>
+        </div>
+        <div class="payment-method">
+          <div class="icon">🏦</div>
+          <strong>Wire Transfer</strong>
+        </div>
+      </div>
+      <p style="text-align: center; margin-top: 40px; color: #6b7280; font-weight: 500;">
+        50% upfront to begin • 50% upon completion
+      </p>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <h2>Get Your Free Consultation</h2>
+      <p style="font-size: 18px; opacity: 0.9; margin-bottom: 20px;">Let's discuss your Google Business Profile needs</p>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <strong>📧 Email</strong>
+          <a href="mailto:your.email@example.com">your.email@example.com</a>
+        </div>
+        
+        <div class="contact-item">
+          <strong>📱 WhatsApp</strong>
+          <a href="https://wa.me/1234567890">+1 (234) 567-8900</a>
+        </div>
+        
+        <div class="contact-item">
+          <strong>💬 Telegram</strong>
+          <a href="https://t.me/yourusername">@yourusername</a>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 14px; opacity: 0.8;">
+          Average Response Time: 2-4 Hours<br>
+          Available Monday-Friday: 9 AM - 7 PM EST
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2025 Google Business Profile Expert. All Rights Reserved.
+    </div>
+  </footer>
+</body>
+</html>
